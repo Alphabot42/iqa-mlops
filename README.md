@@ -1,6 +1,6 @@
 # Industrial Quality Assistant (IQA) — MLOps
 
-![CI](https://github.com/data-fablab/iqa-mlops/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Alphabot42/iqa-mlops/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 
@@ -17,6 +17,33 @@ The MVP replays a historical Casting dataset through the same contracts a future
 factory flow would use. In production, camera/MES adapters would emit
 `production_ingest` events; in the school MVP, replay jobs emit `historical_replay`
 events while preserving the same `piece_event` traceability chain.
+
+## Industrial context and project contributions
+
+**Industrial Quality Assistant (IQA)** is an AI-powered visual inspection and quality control platform designed to help industrial quality inspectors identify, localize and assess manufacturing defects on precision-machined components. It turns a manual visual inspection process into an explainable, traceable and governed AI-assisted workflow, while retaining human responsibility for quality review.
+
+The project covers three complementary disciplines: Data Product Management (industrial requirements and product design), Data Science (good-only visual anomaly detection, ROI segmentation, heatmaps and calibrated decisions), and MLOps / SecMLOps (reproducible data and model lifecycles, controlled feedback, promotion, drift correction and runtime activation).
+
+### My role and contributions — Alphabot42
+
+The IQA platform was developed collaboratively. I actively contributed to all stages of the project, from Data Product Management (DPM) and Data Science to MLOps and SecMLOps. In addition to my contributions across these disciplines, I was responsible for the project's security, integrating security considerations and controls throughout the AI and ML lifecycle.
+
+## AI Security and SecMLOps
+
+**How can an industrial anomaly detection system learn and adapt to changing production conditions without allowing corrupted feedback, unsafe training data or compromised or unapproved models to undermine the integrity of quality control decisions?**
+
+| Security area | Implemented controls |
+| --- | --- |
+| Threat modeling and AI governance | Trust boundaries, threat register, security control mapping and auditable decisions |
+| Feedback and training-data poisoning | Prediction identity and scenario scope, anti-replay, human/oracle separation, unsafe-training exclusions and independent evaluation |
+| Model integrity and runtime activation | SHA-256 artifact verification, scenario-specific registry identity, authorized reload and atomic runtime swap; failed reload preserves the previous model |
+| API security | Kong route-level authentication, ACLs, quotas and payload limits, plus FastAPI schema and business-governance controls |
+| Detection and audit | Structured incidents, security metrics, PostgreSQL-backed runtime evidence and end-to-end lineage |
+| Validation | Negative and positive contract tests, training-eligibility checks, promotion gates and rollback evidence |
+
+The secured replay MVP deliberately makes human inspector feedback display-only. The dataset ground truth (`oracle_gt`) authorizes eligible conforming samples, subject to additional safeguards; operator feedback cannot directly authorize training. Model promotion and runtime reload are separately controlled.
+
+See [AI security governance](docs/ai_security_governance.md), [feedback rules](docs/feedback_rules.md), [promotion gates](docs/gates.md), [audit trail](docs/audit_trail.md), [gateway documentation](docs/api-gateway.md) and [test suites](tests/). The wider research portfolio is available in [Alphabot42/AI-Security](https://github.com/Alphabot42/AI-Security).
 
 ## Project status
 
